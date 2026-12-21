@@ -60,6 +60,14 @@ header {
 }
 
 header.scrolled { box-shadow: 0 4px 32px rgba(0, 0, 0, 0.45); }
+header { transition: box-shadow 0.3s, transform 0.35s ease; }
+header.recolhido { transform: translateY(-100%); box-shadow: none; }
+
+html { scrollbar-width: thin; scrollbar-color: rgba(167, 139, 250, 0.45) transparent; }
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(167, 139, 250, 0.35); border-radius: 8px; border: 2px solid var(--bg); }
+::-webkit-scrollbar-thumb:hover { background: var(--accent); }
 
 .header-inner {
   max-width: var(--max);
@@ -903,7 +911,37 @@ section { padding: 7rem 2rem; }
 footer {
   border-top: 1px solid var(--border);
   padding: 1.75rem 2rem;
+  background: radial-gradient(90% 120% at 20% 100%, rgba(167, 139, 250, 0.12), transparent 65%);
 }
+
+.footer-destaque {
+  max-width: var(--max);
+  margin: 1.5rem auto 2.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.footer-frase {
+  font-size: clamp(2.6rem, 9vw, 6.5rem);
+  font-weight: 700;
+  line-height: 0.95;
+  letter-spacing: -0.03em;
+  color: var(--text);
+}
+
+.footer-topo {
+  font-family: var(--mono);
+  font-size: 0.85rem;
+  color: var(--muted);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 0.55rem 1rem;
+  transition: color 0.2s, border-color 0.2s, transform 0.2s;
+}
+.footer-topo:hover { color: var(--accent); border-color: var(--border-hi); transform: translateY(-2px); }
 
 .footer-inner {
   max-width: var(--max);

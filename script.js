@@ -48,13 +48,20 @@ updateActiveNav();
 // ─── HEADER MUDA AO SCROLLAR ───────────────────────────────────
 const header = document.querySelector('header');
 
+let ultimaPosicao = window.scrollY;
+
 window.addEventListener('scroll', () => {
-  if (window.scrollY > 50) {
-    header.classList.add('scrolled');
-  } else {
-    header.classList.remove('scrolled');
-  }
-});
+  const posicao = window.scrollY;
+  header.classList.toggle('scrolled', posicao > 50);
+  const menuAberto = document.getElementById('menu')?.classList.contains('open');
+  const descendo = posicao > ultimaPosicao + 4;
+  const subindo = posicao < ultimaPosicao - 4;
+  if (menuAberto || posicao < 120 || subindo) header.classList.remove('recolhido');
+  else if (descendo) header.classList.add('recolhido');
+  if (descendo || subindo) ultimaPosicao = posicao;
+}, { passive: true });
+
+header.addEventListener('focusin', () => header.classList.remove('recolhido'));
 
 // ─── ANIMAÇÃO DE ENTRADA AO SCROLLAR (INTERSECTION OBSERVER) ───
 // A classe .reveal só é aplicada aqui: sem JavaScript, tudo continua visível.
