@@ -12,7 +12,7 @@ console.log(
 console.log(
   '%c👋Opa dev, você é curioso que nem eu, sempre do um F12 > Console kkkkkk\n\n' +
   '%c📌 Gabriel Pacheco Kiesel\n' +
-  '💼 Disponível para vaga back-end júnior\n' +
+  '💼 Atualmente trabalhando com T.I.\n' +
   '💻 Foco em back-end: Java, SQL, APIs REST\n' +
   '📱 WhatsApp: (48) 98871-1607\n' +
   '📧 gabriellpacheco.k@gmail.com\n' +
@@ -125,7 +125,7 @@ if (eyebrow) {
 // ─── TOOLTIP NO BADGE DA FOTO ──────────────────────────────────
 const badge = document.querySelector('.photo-badge');
 if (badge) {
-  badge.setAttribute('title', 'Disponível para trabalho imediato!');
+  badge.setAttribute('title', 'Atualmente trabalhando com T.I.');
 }
 
 // Demonstrações dos projetos: só tocam quando aparecem na tela, e não tocam para quem prefere menos movimento
